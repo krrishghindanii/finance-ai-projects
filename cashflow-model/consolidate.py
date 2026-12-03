@@ -1,5 +1,5 @@
 """Puts funds, directs, catalytic and fixed income together by year.
-Writes out/consolidated.xlsx (summary sheet uses real formulas) and site/data.js for the site."""
+Writes out/consolidated.xlsx with a live-formula summary sheet. The site gets its data from make_sample_site_data.py."""
 import csv
 import json
 import os
@@ -139,14 +139,12 @@ def main():
     os.makedirs("out", exist_ok=True)
     b = build("base")
     write_xlsx("out/consolidated.xlsx", b)
-    with open("site/data.js", "w") as f:
-        f.write("window.DATA = " + json.dumps(site_data(b)) + ";\n")
 
     print(f"{'year':6}{'calls':>12}{'fund dist':>12}{'directs':>12}{'fixed inc':>12}{'net':>12}{'cash':>13}")
     for r in b["table"]:
         print(f"{r['year']:<6}{(-r['fund_calls'] or 0):>12,.0f}{r['fund_dist']:>12,.0f}{r['directs']:>12,.0f}"
               f"{r['fixed_income']:>12,.0f}{r['net']:>12,.0f}{r['cash_end']:>13,.0f}")
-    print("wrote out/consolidated.xlsx and site/data.js")
+    print("wrote out/consolidated.xlsx")
 
 
 if __name__ == "__main__":
