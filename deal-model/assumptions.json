@@ -1,0 +1,29 @@
+{
+  "target": "Pinecrest Packaging",
+  "ltm_revenue": 124.3,
+  "ltm_ebitda": 22.4,
+  "revenue_growth": [0.07, 0.07, 0.06, 0.06, 0.05],
+  "ebitda_margin": [0.182, 0.185, 0.188, 0.19, 0.19],
+  "capex_pct": 0.04,
+  "nwc_pct_of_change": 0.12,
+  "da_pct": 0.035,
+  "tax_rate": 0.25,
+  "entry_multiple": 9.0,
+  "exit_multiple": 9.0,
+  "fees_pct": 0.02,
+  "senior_x": 3.5,
+  "senior_rate": 0.085,
+  "senior_amort": 0.05,
+  "sub_x": 1.0,
+  "sub_rate": 0.115,
+  "min_cash": 5.0,
+  "acquirer": {
+    "name": "Calder Box Co",
+    "net_income": 61.0,
+    "shares": 40.0,
+    "share_price": 38.0,
+    "pct_stock": 0.4,
+    "cost_of_debt": 0.07,
+    "synergies": 3.0
+  }
+}
