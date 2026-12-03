@@ -10,3 +10,6 @@ python3 score.py           # out/buyer_list.xlsx
 ```
 
 All buyers and the target are fictional.
+
+## How it works
+Each buyer gets points for sector fit (35), ability to pay (30), packaging deals in the last 5 years (20) and region (10), minus 15 if it owns a competitor. Strategics are sized off revenue, sponsors off their usual deal range and dry powder. 60+ is tier 1, 45+ tier 2.
