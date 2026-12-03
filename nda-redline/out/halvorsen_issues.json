@@ -1,0 +1,65 @@
+[
+ {
+  "clause": "term",
+  "buyer": "This Agreement shall terminate twelve (12) months from the date hereof.",
+  "call": "Reject",
+  "why": "12 months, floor is 24",
+  "fix": ""
+ },
+ {
+  "clause": "non-solicitation",
+  "buyer": "For a period of six (6) months from the date hereof, Recipient shall not solicit for employment any officer of the Company with whom Recipient had direct contact in connection with the Transaction; provided that general ",
+  "call": "Reject",
+  "why": "6 months, floor is 18",
+  "fix": "\"For a period of twenty-four (24) months from the date hereof, Recipient shall not, directly or indirectly, solicit for employment or hire any officer or employee of the Company with whom Recipient had contact or of whom Recipient became aware in connection with the Transaction.\""
+ },
+ {
+  "clause": "governing law",
+  "buyer": "This Agreement shall be governed by the laws of the State of Delaware.",
+  "call": "Reject",
+  "why": "Delaware law; client takes New York",
+  "fix": "\"This Agreement shall be governed by the laws of the State of New York.\""
+ },
+ {
+  "clause": "residuals",
+  "buyer": "Nothing herein shall restrict Recipient from using information retained in the unaided memory of its personnel, including ideas, concepts and know-how.",
+  "call": "Reject",
+  "why": "client: reject",
+  "fix": "delete the residuals paragraph in full. No compromise version."
+ },
+ {
+  "clause": "standstill",
+  "buyer": "For a period of six (6) months from the date hereof, Recipient shall not acquire any securities of the Company without the Company's prior written consent. This Section 5 shall apply only if Recipient is a strategic acqu",
+  "call": "Reject",
+  "why": "buyer limits it to strategics; client needs it for all buyers",
+  "fix": ""
+ },
+ {
+  "clause": "confidential information",
+  "buyer": "\"Confidential Information\" means all non-public information furnished by the Company or its representatives to Recipient in connection with a possible negotiated transaction (the \"Transaction\"), but excludes information ",
+  "call": "Push back",
+  "why": "independent-development carve-out extends to portfolio companies",
+  "fix": "Delete \"or any of its portfolio companies\"."
+ },
+ {
+  "clause": "use and disclosure",
+  "buyer": "Recipient shall use Confidential Information solely to evaluate the Transaction and may disclose it to its Representatives, including actual and potential financing sources, co-investors and portfolio companies, who need",
+  "call": "Push back",
+  "why": "portfolio companies listed as Representatives",
+  "fix": "Remove portfolio companies; financing sources only with Company consent."
+ },
+ {
+  "clause": "return or destruction",
+  "buyer": "Upon written request, Recipient shall return or destroy the Confidential Information, except that Recipient may retain copies as required by law, regulation or internal document retention policies.",
+  "call": "Push back",
+  "why": "open-ended retention carve-out",
+  "fix": "Limit to one archival copy held by legal/compliance, still subject to this Agreement."
+ },
+ {
+  "clause": "remedies",
+  "buyer": "The Company may seek injunctive relief for any breach, subject to posting of a bond as required by applicable law.",
+  "call": "Push back",
+  "why": "bond requirement added",
+  "fix": "Injunctive relief without the necessity of posting bond."
+ }
+]
