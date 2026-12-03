@@ -1,0 +1,8 @@
+{
+  "start_year": 2026,
+  "end_year": 2035,
+  "starting_cash": 18000000,
+  "cash_yield": 0.035,
+  "harvest_age": 8,
+  "fx_to_usd": {"USD": 1.0, "BRL": 0.19, "EUR": 1.08, "MXN": 0.055}
+}

@@ -1,0 +1,5 @@
+note,principal,coupon,start,maturity,loss_rate
+Harbor SME Notes,2000000,0.09,2024,2028,0.0125
+Canopy Microfinance,1500000,0.10,2023,2027,0.025
+Westgate Trade Finance,1000000,0.08,2025,2027,0.0075
+Solace Housing Bond,2500000,0.07,2022,2030,0.0125
