@@ -9,3 +9,6 @@ The NDA and both client playbooks are made up.
 - `--claude` adds a cover note to counsel if `ANTHROPIC_API_KEY` is set.
 
 Try `brightwater-foods` instead of `halvorsen` and the calls change.
+
+## How it works
+The script splits the NDA into clauses by heading, pulls out the terms that matter (months, governing law, residuals, standstill scope) and compares each to the client's playbook. Each clause gets Accept, Push back or Reject, with the playbook's language as the suggested fix. The Claude skill does the same with judgment on the wording.
