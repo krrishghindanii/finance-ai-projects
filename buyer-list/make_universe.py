@@ -1,4 +1,4 @@
-"""Writes a made-up buyer universe to data/buyers.csv. Seeded so it's the same every run."""
+"""Fake buyer universe -> data/buyers.csv. Seeded so it comes out the same every time."""
 import csv
 import random
 

@@ -3,8 +3,8 @@
 python3 apply.py samples/deck_v2.pptx samples/vp_comments.txt
 -> out/deck_v3.pptx plus a list of what was done and what it couldn't do.
 
-Handles the comments we get most. Anything it can't parse is left for a human
-(or sent to Claude with --claude) instead of guessed at.
+Only does the common kinds of comments. Anything else gets listed for you to do
+(or --claude tries to rewrite it first). I'd rather it skip than guess.
 """
 import copy
 import json
@@ -31,7 +31,7 @@ def parse(line):
         m = rx.match(line.strip())
         if m:
             g = [x for x in m.groups() if x is not None]
-            # quoted alternatives repeat the value with and without quotes, keep unique in order
+            # regex catches quoted values twice, drop the dupes
             out = []
             for x in g:
                 x = x.strip('"')
@@ -106,7 +106,7 @@ def apply(prs, op, args):
         s = find(prs, args[0])
         box = next(sh for sh in s.shapes if sh.has_text_frame and sh != s.shapes.title)
         last = box.text_frame.paragraphs[-1]
-        new = copy.deepcopy(last._p)  # copy keeps the font and size of the bullets above
+        new = copy.deepcopy(last._p)  # copying keeps the same font/size as the other bullets
         last._p.addnext(new)
         para = box.text_frame.paragraphs[-1]
         for r in para.runs[1:]:

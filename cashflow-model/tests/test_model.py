@@ -18,7 +18,7 @@ def fund(**kw):
 
 class TestTA(unittest.TestCase):
     def test_one_year_by_hand(self):
-        # age 6 in 2026 -> rate (6/12)^2.5 = 0.17678; dist = 0.17678 * 1.1m
+        # checked by hand: age 6, (6/12)^2.5 = 0.1768, times 1.1m
         r = ta_model.project_fund(fund(), YEARS)[0]
         self.assertAlmostEqual(r["dist"], 194454.5, delta=1)
         self.assertAlmostEqual(r["end_nav"], 1_100_000 - r["dist"], delta=0.01)

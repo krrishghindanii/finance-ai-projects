@@ -1,5 +1,5 @@
-"""Cell-by-cell diff of two Excel files. Formulas compared as text, values compared
-from the cached results when the file has them."""
+"""Goes cell by cell through two Excel files. Formulas get compared as text.
+The one I really care about is a formula someone typed a number over."""
 import re
 
 from openpyxl import load_workbook
@@ -10,7 +10,7 @@ def is_formula(v):
 
 
 def row_sig(ws, r):
-    # first cell + count of filled cells, good enough to spot an inserted row
+    # label + how many cells are filled. crude but it finds inserted rows
     vals = [c.value for c in ws[r]]
     return (str(vals[0]).strip().lower() if vals else "", sum(v is not None for v in vals))
 
@@ -24,7 +24,7 @@ def find_inserted_rows(a, b):
             i += 1
         else:
             inserted.append(j + 1)
-    # only trust it if the rest lines up afterwards
+    # if things don't line up after, don't trust it
     return inserted if i == len(sa) else []
 
 
@@ -50,7 +50,7 @@ def diff(old_path, new_path):
             label = b.cell(r, 1).value
             changes.append({"kind": "row inserted", "sheet": name, "cell": f"row {r}", "new": label, "rank": 2})
 
-        # old row r lines up with the r-th new row that wasn't inserted
+        # map each old row to where it ended up
         kept = [r for r in range(1, b.max_row + 1) if r not in inserted]
 
         def new_row(r):
@@ -63,7 +63,7 @@ def diff(old_path, new_path):
                 if v1 == v2:
                     continue
                 if any_shift and is_formula(v1) and is_formula(v2) and re.sub(r"\d+", "#", v1) == re.sub(r"\d+", "#", v2):
-                    continue  # same formula, row numbers moved because a row went in somewhere
+                    continue  # same formula, refs just moved down. not a real change
                 ref = f"{c.column_letter}{r2}"
                 label = b.cell(r2, 1).value or a.cell(c.row, 1).value
                 ch = {"sheet": name, "cell": ref, "label": label, "old": v1, "new": v2}

@@ -1,7 +1,7 @@
 """python3 changelog.py old.xlsx new.xlsx   (or two .pptx files)
 
-Prints a change log, most material first, and writes out/changes.md + out/changes.html.
---summary asks Claude for a three-sentence version if ANTHROPIC_API_KEY is set.
+Prints what changed (biggest stuff first) and saves out/changes.md + out/changes.html.
+--summary gets a 3 sentence version from Claude if you have ANTHROPIC_API_KEY set.
 """
 import html
 import json

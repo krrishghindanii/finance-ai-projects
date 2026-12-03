@@ -1,9 +1,5 @@
-"""Direct investments: one call per company, no curve.
-
-Each company gets a single multiple of the capital put in (0x, 1x, 2x...) and
-all of it lands in the exit year. Every round counts toward the basis, since
-the whole position rides on one exit.
-"""
+"""Directs. No curve here, each company just gets one multiple (0x, 1x, 2x...) and all
+the cash shows up in its exit year. Every round counts since it all rides on one exit."""
 import csv
 from collections import defaultdict
 
@@ -23,7 +19,7 @@ def by_company(rows):
         c["rounds"] += 1
         c["exit_year"] = int(r["exit_year"]) if r["exit_year"] else None
         for s in SCENARIOS:
-            c[s] = float(r[s])  # last round wins, they should all agree anyway
+            c[s] = float(r[s])  # rounds should all have the same multiple anyway
     return dict(cos)
 
 

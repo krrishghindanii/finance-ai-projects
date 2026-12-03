@@ -1,4 +1,4 @@
-"""Quick first pass on an NDA vs a client playbook. No API needed.
+"""First pass on an NDA against a client's playbook. Works without an API key.
 
 python3 redline.py samples/buyer_markup_nda.md halvorsen [--claude]
 """
@@ -16,7 +16,7 @@ def load_playbook(client):
     pb = {}
     for name in ("_standard", client):
         text = open(f"playbooks/{name}.md").read()
-        head = text.split("## ")[0]  # key: value block sits above the first section
+        head = text.split("## ")[0]  # the key: value lines are at the top
         for line in head.splitlines():
             m = re.match(r"^([a-z_]+):\s*(.+)$", line)
             if m:

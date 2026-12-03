@@ -1,9 +1,5 @@
-"""Pull funds, directs, catalytic and fixed income into one yearly cash picture.
-
-Writes:
-  out/consolidated.xlsx   Summary sheet is live formulas
-  site/data.js            inputs + fund projections for the dashboard
-"""
+"""Puts funds, directs, catalytic and fixed income together by year.
+Writes out/consolidated.xlsx (summary sheet uses real formulas) and site/data.js for the site."""
 import csv
 import json
 import os

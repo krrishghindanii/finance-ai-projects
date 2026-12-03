@@ -1,4 +1,4 @@
-"""Builds the made-up v1/v2 files in samples/ so there's something to diff."""
+"""Makes fake v1/v2 files in samples/ to test on."""
 from openpyxl import Workbook
 from pptx import Presentation
 from pptx.util import Inches, Pt
@@ -19,7 +19,7 @@ def model(path, v2=False):
     ws.append(["", 2025, 2026, 2027, 2028, 2029])
     ws.append(["Revenue", 120.0, "=B2*(1+Assumptions!$B$2)", "=C2*(1+Assumptions!$B$2)", "=D2*(1+Assumptions!$B$2)", "=E2*(1+Assumptions!$B$2)"])
     if v2:
-        # the analyst added a pricing line, which pushes everything below down a row
+        # new pricing row, pushes everything under it down one
         ws.append(["Price increase", 0, 1.5, 1.5, 1.5, 1.5])
     r = ws.max_row
     ws.append(["EBITDA"] + [f"={c}2*Assumptions!$B$3" for c in "BCDEF"])
@@ -27,7 +27,7 @@ def model(path, v2=False):
     ws.append(["Capex"] + [f"=-{c}2*0.04" for c in "BCDEF"])
     ws.append(["Free cash flow"] + [f"={c}{e}*(1-Assumptions!$B$4)+{c}{e+1}" for c in "BCDEF"])
     if v2:
-        ws[f"D{e}"] = 24.1  # someone typed over the formula. this is the thing we want to catch
+        ws[f"D{e}"] = 24.1  # typed over the formula. this is the one we want to catch
 
     ws = wb.create_sheet("DCF")
     ws.append(["Terminal value", f"=Model!F{e}*Assumptions!$B$6"])

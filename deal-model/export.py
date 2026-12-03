@@ -1,5 +1,5 @@
-"""Writes out/deal_model.xlsx from model.py. Sources & uses, returns and the
-accretion math are live formulas; the yearly projection is pasted as values."""
+"""Makes out/deal_model.xlsx. S&U, returns and the EPS math are formulas so you can poke at them.
+The yearly projection is pasted in as values from model.py."""
 import json
 import os
 
@@ -11,7 +11,7 @@ import model
 
 B = Font(bold=True)
 HEAD = PatternFill("solid", fgColor="E8ECF1")
-INPUT = Font(color="1F4E99")  # blue = hardcoded input, the usual banking convention
+INPUT = Font(color="1F4E99")  # blue font = input
 M = '#,##0.0;(#,##0.0)'
 
 

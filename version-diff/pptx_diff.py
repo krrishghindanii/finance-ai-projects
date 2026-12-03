@@ -1,5 +1,5 @@
-"""Diff two decks. Slides are matched by title, so a reorder shows up as a move
-instead of every slide looking changed."""
+"""Diff two decks. Matches slides by title so moving one slide doesn't make
+the whole deck look different."""
 import difflib
 import re
 
@@ -44,10 +44,9 @@ def diff(old_path, new_path):
         if s["title"] not in new_titles:
             changes.append({"kind": "slide removed", "slide": s["title"], "rank": 1})
 
-    # order of the slides both decks share, so an inserted slide doesn't look like a move
     shared_old = [s["title"] for s in old if s["title"] in new_titles]
     shared_new = [t for t in new_titles if t in by_title]
-    # slides in the longest common run stayed put; anything outside it actually moved
+    # longest run that stayed in order = didn't move. everything else did
     sm = difflib.SequenceMatcher(None, shared_old, shared_new, autojunk=False)
     stayed = {shared_old[b.a + k] for b in sm.get_matching_blocks() for k in range(b.size)}
     for s in new:

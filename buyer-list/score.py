@@ -1,8 +1,5 @@
-"""Scores every buyer in data/buyers.csv against the target and writes a tiered list.
-
-python3 score.py            -> out/buyer_list.xlsx
-Weights are at the top so the deal team can argue about them.
-"""
+"""Scores every buyer in data/buyers.csv against the target, writes out/buyer_list.xlsx.
+Weights are right below so they're easy to argue about and change."""
 import csv
 import json
 import os
@@ -32,7 +29,7 @@ def score(b, t):
 
     if b["type"] == "Strategic":
         rev = num(b["revenue_m"])
-        # a strategic can usually stretch to a deal about a third of its own revenue
+        # rough rule: a strategic can stretch to ~1/3 of its revenue
         cap = rev / 3
         if cap >= ev_hi:
             pts += W["size"]; why.append(f"can afford it (${rev:,.0f}M revenue)")

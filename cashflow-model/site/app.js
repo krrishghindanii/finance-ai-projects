@@ -1,4 +1,4 @@
-// Consolidated cash flow, sample version. Everything in data.js is made up.
+// sample version of the cash flow site. all the data in data.js is made up
 const D = window.DATA;
 const S = D.settings;
 const YEARS = [];
@@ -36,7 +36,6 @@ function save(msg) {
   render();
 }
 
-// ---------- money formatting
 const M = v => {
   const a = Math.abs(v), s = v < 0 ? "-" : "";
   if (a >= 1e6) return s + "$" + (a / 1e6).toFixed(2) + "M";
@@ -56,10 +55,9 @@ function toast(t) {
   toast.t = setTimeout(() => el.classList.remove("on"), 2200);
 }
 
-// ---------- the engine
-// existing funds come precomputed from the Python TA model. If someone updates a
-// fund's NAV on the Update page we scale its projection by the NAV change, which is
-// close enough for a what-if and avoids re-running the whole model in two languages
+// existing funds come precomputed from python (ta_model.py). if someone changes a NAV on the
+// Update page I just scale that fund's distributions by the change. not exact but fine for a what-if,
+// and I didn't want the TA model living in two languages
 function fundFlows() {
   const calls = Object.fromEntries(YEARS.map(y => [y, 0]));
   const dists = { ...calls };
@@ -70,7 +68,7 @@ function fundFlows() {
   return { calls, dists };
 }
 
-// new commitments from the Scenarios page, same TA formulas
+// new commitments typed in on Scenarios. same TA formulas, just simpler
 function newFundFlows() {
   const p = state.params, calls = Object.fromEntries(YEARS.map(y => [y, 0])), dists = { ...calls };
   state.plan.funds.forEach((c, i) => {
@@ -102,7 +100,7 @@ function directFlows(s) {
   state.directs.forEach(r => {
     if (!r.exit_year || !(r.exit_year in out)) return;
     out[r.exit_year] += r.invested * r[s];
-    // interest is paid once per company, with its exit, and not at all if the company is a zero
+    // interest gets paid once per company when it exits. if it's a zero you don't get the interest either
     if (state.accrued && r[s] > 0 && !seen.has(r.company)) {
       seen.add(r.company);
       out[r.exit_year] += accruedFor(r);
@@ -153,7 +151,6 @@ function compute(s = scen) {
   });
 }
 
-// ---------- charts
 function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
 
 function chart(id, cfg) {
@@ -189,7 +186,6 @@ const netLabels = rows => ({
   },
 });
 
-// ---------- pages
 function kpis(el, items) {
   $(el).innerHTML = items.map(([l, v, d, hero, color]) =>
     `<div class="kpi ${hero ? "hero" : ""}">${color ? `<i class="bar" style="background:var(${color})"></i>` : ""}
@@ -430,7 +426,7 @@ function fixedIncome() {
       <td class="n">${pct(Math.max(+n.floor, S.sofr + n.spread_bps / 1e4))}</td><td class="n">${n.maturity}</td></tr>`).join("");
 }
 
-// ---------- update page: CSV in, proposed changes out
+// Update page: read a csv, match names, show what would change before applying
 let pending = [];
 function parseCsv(text) {
   const [head, ...lines] = text.trim().split(/\r?\n/);
@@ -439,7 +435,7 @@ function parseCsv(text) {
 }
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 function closest(name, names) {
-  // cheap fuzzy match: exact, then startsWith, then shared prefix length
+  // cheap fuzzy match. good enough for typos like "Northfield Growth 3"
   const n = norm(name);
   let best = null, score = 0;
   names.forEach(x => {
@@ -509,7 +505,6 @@ function docs() {
   $("docBody").innerHTML = items.map(([t, d]) => `<div class="doc-item"><b>${t}</b>${d}</div>`).join("");
 }
 
-// ---------- versions
 $("versionsBtn").onclick = () => {
   const vs = JSON.parse(localStorage.getItem(KEY + "-versions") || "[]");
   const name = `Version ${vs.length + 1} · ${new Date().toLocaleString()}`;
@@ -530,7 +525,6 @@ $("versionsBtn").onclick = () => {
   card.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { state = vs[+b.dataset.v].state; card.remove(); save("Restored " + vs[+b.dataset.v].name); });
 };
 
-// ---------- wiring
 $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => {
   $("tabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + b.dataset.p));
