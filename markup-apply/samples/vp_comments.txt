@@ -1,0 +1,9 @@
+# comments from the VP on v2, one per line
+replace "$124.3M" with "$126.0M" everywhere
+slide "Financial summary": change 124.3 to 126.0
+slide "Financial summary": change 22.4 to 22.9
+move slide "Customer overview" after "Investment highlights"
+slide "Process": change "January 30" to "February 6"
+delete bullet "West coast expansion"
+slide "Investment highlights": add bullet "Long-term contracts with 3 national grocers"
+rename slide "Growth opportunities" to "Growth levers"

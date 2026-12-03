@@ -47,12 +47,15 @@ def diff(old_path, new_path):
     # order of the slides both decks share, so an inserted slide doesn't look like a move
     shared_old = [s["title"] for s in old if s["title"] in new_titles]
     shared_new = [t for t in new_titles if t in by_title]
+    # slides in the longest common run stayed put; anything outside it actually moved
+    sm = difflib.SequenceMatcher(None, shared_old, shared_new, autojunk=False)
+    stayed = {shared_old[b.a + k] for b in sm.get_matching_blocks() for k in range(b.size)}
     for s in new:
         o = by_title.get(s["title"])
         if not o:
             changes.append({"kind": "slide added", "slide": s["title"], "where": f"slide {s['n']}", "rank": 2})
             continue
-        if shared_old.index(s["title"]) != shared_new.index(s["title"]):
+        if s["title"] not in stayed:
             changes.append({"kind": "slide moved", "slide": s["title"], "old": o["n"], "new": s["n"], "rank": 2})
         for a, b in zip(o["text"], s["text"]):
             for x, y in word_diff(a, b):
