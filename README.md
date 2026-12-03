@@ -2,7 +2,7 @@
 
 Stuff I've built around finance + AI. Everything uses made-up data.
 
-Start with the [Occam case study](CASE_STUDY.md) ([PDF](Occam%20Case%20Study.pdf)) for what I built at Occam and why.
+Start with the [Occam case study](CASE_STUDY.md) ([PDF](Case%20Study.pdf)) for what I built at Occam and why.
 
 - `cashflow-model/` - consolidated cash flow model (funds, directs, fixed income), sample version of my Occam work
 - `nda-redline/` - Claude skill that marks up an NDA against a client's playbook
