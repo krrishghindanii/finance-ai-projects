@@ -1,0 +1,71 @@
+name,type,sector,hq,revenue_m,dry_powder_m,packaging_deals_5y,typical_ev_min_m,typical_ev_max_m,owns_competitor
+Northgate Films,Strategic,Industrial packaging,West,720,,2,,,True
+Lindell Materials,Strategic,Specialty films,Midwest,161,,0,,,True
+Harrow Containers,Strategic,Industrial packaging,Northeast,932,,0,,,False
+Bexley Materials,Strategic,Industrial packaging,Midwest,609,,1,,,True
+Calder Box Co,Strategic,Food packaging,Canada,1056,,2,,,False
+Ashby Containers,Strategic,Food packaging,Canada,1256,,2,,,False
+Redfern Plastics,Strategic,Paper & pulp,Southeast,252,,1,,,False
+Marlow Materials,Strategic,Consumer products,Midwest,713,,1,,,False
+Kestrel Containers,Strategic,Industrial packaging,Midwest,558,,1,,,False
+Thorne Packaging,Strategic,Specialty films,Europe,106,,4,,,False
+Wexford Industries,Strategic,Industrial packaging,Canada,529,,0,,,False
+Ellery Paper Group,Strategic,Chemicals,Europe,735,,3,,,False
+Garland Paper Group,Strategic,Specialty films,Southeast,288,,1,,,True
+Halden Films,Strategic,Consumer products,Europe,267,,4,,,False
+Ivers Plastics,Strategic,Food packaging,Canada,350,,1,,,False
+Juno Plastics,Strategic,Industrial packaging,Southeast,903,,0,,,False
+Kerrigan Materials,Strategic,Food packaging,Europe,224,,2,,,False
+Larch Films,Strategic,Industrial packaging,West,634,,1,,,False
+Morrow Packaging,Strategic,Paper & pulp,West,401,,0,,,False
+Norland Materials,Strategic,Industrial packaging,Midwest,2408,,0,,,False
+Oakhurst Packaging,Strategic,Food packaging,Canada,428,,4,,,False
+Pryor Box Co,Strategic,Industrial packaging,Southeast,760,,0,,,False
+Quill Paper Group,Strategic,Logistics,West,528,,0,,,False
+Rowan Paper Group,Strategic,Paper & pulp,Europe,2807,,0,,,False
+Sable Box Co,Strategic,Chemicals,Europe,4237,,1,,,False
+Tamsin Industries,Strategic,Chemicals,Northeast,701,,1,,,False
+Upton Materials,Strategic,Paper & pulp,Northeast,4444,,0,,,False
+Vance Packaging,Strategic,Specialty films,Midwest,1398,,0,,,False
+Whitlow Paper Group,Strategic,Logistics,Europe,404,,0,,,False
+Yardley Paper Group,Strategic,Industrial packaging,Canada,257,,4,,,False
+Northgate Materials,Strategic,Chemicals,West,1770,,3,,,False
+Lindell Plastics,Strategic,Consumer products,West,23,,3,,,False
+Northgate Capital,Sponsor,Packaging,Canada,,242,0,50,150,True
+Marlow Capital,Sponsor,Business services,Northeast,,182,3,250,750,True
+Ivers Equity,Sponsor,Business services,Northeast,,738,1,50,200,False
+Pryor Equity,Sponsor,Consumer,Canada,,1104,3,25,150,True
+Whitlow Investments,Sponsor,Business services,Midwest,,853,0,50,150,True
+Ashby Capital,Sponsor,Business services,Midwest,,231,1,150,600,False
+Garland Investments,Sponsor,Industrials,Northeast,,130,0,25,75,False
+Norland Investments,Sponsor,Business services,Canada,,212,1,150,900,False
+Upton Partners,Sponsor,Business services,Southeast,,176,1,150,450,False
+Bexley Capital,Sponsor,Packaging,West,,62,2,75,300,True
+Wexford Capital Partners,Sponsor,Packaging,Midwest,,297,2,50,150,True
+Larch Investments,Sponsor,Consumer,Southeast,,334,0,100,600,False
+Sable Investments,Sponsor,Consumer,West,,671,1,75,450,False
+Lindell Capital,Sponsor,Packaging,Midwest,,167,3,25,75,False
+Kestrel Capital Partners,Sponsor,Generalist,West,,580,0,50,200,True
+Juno Partners,Sponsor,Consumer,Midwest,,171,1,250,750,True
+Quill Capital Partners,Sponsor,Industrials,Southeast,,1496,0,25,150,True
+Yardley Partners,Sponsor,Industrials,Northeast,,258,0,150,900,False
+Redfern Equity,Sponsor,Consumer,Canada,,581,3,50,150,False
+Halden Capital,Sponsor,Industrials,Canada,,445,1,25,75,False
+Oakhurst Capital Partners,Sponsor,Consumer,Canada,,945,1,25,100,False
+Vance Equity,Sponsor,Packaging,Northeast,,322,0,50,150,True
+Calder Equity,Sponsor,Consumer,Northeast,,278,0,250,1500,False
+Ellery Capital,Sponsor,Consumer,Northeast,,155,0,75,300,False
+Morrow Equity,Sponsor,Packaging,Midwest,,1143,0,150,450,True
+Tamsin Capital,Sponsor,Consumer,Southeast,,406,1,100,300,True
+Harrow Partners,Sponsor,Consumer,Canada,,272,1,25,150,False
+Thorne Investments,Sponsor,Consumer,Southeast,,791,0,50,300,False
+Kerrigan Capital,Sponsor,Business services,West,,2759,0,50,300,False
+Rowan Capital,Sponsor,Business services,Northeast,,285,0,150,900,True
+Northgate Partners,Sponsor,Consumer,Southeast,,872,1,150,450,False
+Marlow Capital Partners,Sponsor,Generalist,Midwest,,811,3,25,75,False
+Ivers Capital Partners,Sponsor,Consumer,West,,286,2,250,1500,True
+Pryor Partners,Sponsor,Generalist,Southeast,,864,1,150,900,True
+Whitlow Capital,Sponsor,Consumer,Southeast,,172,2,100,600,False
+Ashby Capital Partners,Sponsor,Industrials,Canada,,284,1,100,400,False
+Garland Capital,Sponsor,Business services,Midwest,,126,0,50,150,False
+Norland Investments II,Sponsor,Generalist,Midwest,,607,1,250,1000,True

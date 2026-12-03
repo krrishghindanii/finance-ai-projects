@@ -1,0 +1,11 @@
+{
+  "name": "Pinecrest Packaging",
+  "codename": "Project Cedar",
+  "sector": "Food packaging",
+  "adjacent_sectors": ["Industrial packaging", "Specialty films", "Paper & pulp", "Packaging"],
+  "hq": "Midwest",
+  "revenue_m": 124.3,
+  "ebitda_m": 22.4,
+  "ev_multiple_low": 8.0,
+  "ev_multiple_high": 10.0
+}
