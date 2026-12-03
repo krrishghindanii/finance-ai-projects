@@ -30,7 +30,7 @@ I also built a fallback that answers common questions (cash by year, calls and e
 
 ## How I worked
 
-We had check-ins every week with my manager and the portfolio manager, and most weeks brought a new round of changes that I tried to turn around before the next meeting. Every number got tied back to the back-office cash-flow file or the fund statements, and when something didn't tie, I wrote down why instead of forcing it. I came in with no finance background. My manager gave me two books on private investing, I read both in the first few weeks, and I picked up the rest by building and asking a lot of questions.
+We had check-ins every week with my manager and the portfolio manager, and most weeks brought a new round of changes that I tried to turn around before the next meeting. I used AI coding tools to move faster, but they weren't always accurate, especially on the finance logic. So I wrote a lot of the core code by hand, like the model formulas, the capital call timing and the reconciliations, and checked it line by line against the spreadsheets. Every number got tied back to the back-office cash-flow file or the fund statements, and when something didn't tie, I wrote down why instead of forcing it. I came in with no finance background. My manager gave me two books on private investing, I read both in the first few weeks, and I picked up the rest by building and asking a lot of questions.
 
 ## Where to see it
 
