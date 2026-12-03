@@ -1,4 +1,4 @@
-# Case study: what I built at Occam
+# Case study
 
 Krrish Ghindani, December 2026
 
