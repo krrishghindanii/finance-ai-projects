@@ -11,3 +11,6 @@ python3 changelog.py samples/deck_v1.pptx samples/deck_v2.pptx
 ```
 
 Output goes to `out/changes.md` and `out/changes.html`. Sample files are made up.
+
+## How it works
+Excel: every cell is compared, formulas as text. Inserted rows are detected first so shifted references don't show up as changes, and a formula replaced by a typed number is flagged at the top. Decks: slides are matched by title, so a moved slide shows as one move instead of a whole new deck.
