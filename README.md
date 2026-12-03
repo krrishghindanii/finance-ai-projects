@@ -2,9 +2,6 @@
 
 Stuff I've built around finance + AI. Everything uses made-up data.
 
-- [Case study](CASE_STUDY.md) ([PDF](Case%20Study.pdf)) - what I built at Occam, the software and the AI side
-- [Write up](WRITE_UP.md) ([PDF](Write%20Up.pdf)) - how I see an internship at Hyde Park working, and why I think I'd be a good fit
-
 ## Occam work (sample version)
 
 - `cashflow-model/` - consolidated cash flow model (funds, directs, fixed income) and the full website, same design and features as the real one, made-up data
