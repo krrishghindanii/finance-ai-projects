@@ -7,7 +7,7 @@ the whole position rides on one exit.
 import csv
 from collections import defaultdict
 
-SCENARIOS = ("base", "upside", "downside")
+SCENARIOS = ("bear", "base", "bull")
 
 
 def load(path="data/directs.csv"):

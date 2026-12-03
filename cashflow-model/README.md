@@ -1,16 +1,13 @@
 # Consolidated cash flow model
 
-Sample rebuild of the cash flow model I built during my internship at Occam. Same approach, made-up funds, companies and numbers. No client data in here.
+Sample version of the cash flow model and site I built during my internship at Occam. Same structure and pages, but every fund, company, person and number is made up. No client data.
 
-Three books feed one yearly cash view:
-- funds: Takahashi-Alexander model (calls, distributions, NAV per fund to 2035)
-- directs: one exit per company, base / upside / downside multiple
-- fixed income: coupons, principal, expected loss
+Four books feed one yearly cash view: funds (Takahashi-Alexander), directs (one exit per company), catalytic, and SOFR-linked fixed income. Bear / base / bull on top.
 
 ```
-python3 consolidate.py              # writes out/consolidated.xlsx and the dashboard data
-open dashboard/index.html
+python3 consolidate.py                 # rebuilds out/consolidated.xlsx and site/data.js
+python3 -m http.server 8840            # then open localhost:8840/site/
 python3 -m unittest discover tests
 ```
 
-The Excel Summary sheet is live formulas, so you can change a fund row and it flows through.
+On the site you can edit exits and multiples, plan new commitments, drop in an update CSV, comment on any number, and save versions. Saved in your browser.

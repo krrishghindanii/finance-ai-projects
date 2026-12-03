@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash Flow (sample)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+</head>
+<body>
+<div class="og-grain"></div>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand-row">
+      <div class="brand"><h1>Cash Flow</h1><span class="tag">Sample data</span></div>
+      <div class="controls">
+        <button class="icon-btn" id="versionsBtn" title="Save or restore a version">Versions</button>
+        <div class="seg" id="scenarioSeg" title="Bear and bull change directs, catalytic and fixed income. Funds always follow the TA model.">
+          <button data-s="bear">Bear</button><button data-s="base" class="on">Base</button><button data-s="bull">Bull</button>
+        </div>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme"></button>
+      </div>
+    </div>
+    <nav class="tabs tabs-even" id="tabs">
+      <button data-p="overview" class="on"><span class="n">1</span>Consolidated</button>
+      <button data-p="scen"><span class="n">2</span>Scenarios</button>
+      <button data-p="funds"><span class="n">3</span><i class="dot" style="background:var(--funds)"></i>Funds</button>
+      <button data-p="directs"><span class="n">4</span><i class="dot" style="background:var(--directs)"></i>Directs</button>
+      <button data-p="fi"><span class="n">5</span><i class="dot" style="background:var(--fi)"></i>Fixed Income</button>
+      <button data-p="update"><span class="n">6</span>Update</button>
+      <button data-p="doc"><span class="n">7</span>Docs</button>
+    </nav>
+    <div class="status-under"><span class="asof" id="asofLabel"></span><span class="asof" id="savedLabel"></span></div>
+  </div>
+</header>
+
+<main>
+<section class="page on" id="p-overview">
+  <div class="page-head"><div><h2>Consolidated</h2><p id="ovSub"></p></div>
+    <div class="row"><a class="btn" href="../out/consolidated.xlsx" download>Download Excel</a></div></div>
+  <div class="kpis" id="ovKpis"></div>
+  <div class="grid g-main">
+    <div class="card">
+      <h3>Money in and out</h3>
+      <p class="sub">Money coming back above the line, capital calls and new money below. The number on each bar is that year's net cash.</p>
+      <div class="legend">
+        <span><i style="background:var(--funds)"></i>Funds</span><span><i style="background:var(--directs)"></i>Directs</span>
+        <span><i style="background:var(--fi)"></i>Fixed income</span><span><i style="background:var(--calls)"></i>Calls and new money</span>
+      </div>
+      <div class="chart-box"><canvas id="ovChart"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Current deployment by asset class</h3>
+      <p class="sub">Capital put in to date.</p>
+      <div class="chart-box sm"><canvas id="ovMix"></canvas></div>
+      <div id="ovMixList" style="margin-top:12px"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Year by year</h3>
+    <p class="sub">USD. Click any number to leave a comment on it. Use @name to tag someone.</p>
+    <div class="tbl-wrap"><table id="ovTbl"></table></div>
+  </div>
+  <div class="card" style="margin-top:18px" id="cmCard" hidden>
+    <h3 id="cmTitle">Comments</h3>
+    <div id="cmList"></div>
+    <div class="field" style="margin-top:10px"><input id="cmText" placeholder="Add a comment, e.g. @Maya can you check the 2027 exit?"></div>
+    <div class="row" style="margin-top:8px"><span class="small muted" id="cmWho"></span><div class="spacer"></div><button class="btn primary small" id="cmAdd">Comment</button></div>
+  </div>
+</section>
+
+<section class="page" id="p-scen">
+  <div class="page-head"><div><div class="eyebrow">Allocation planning</div><h2>Scenarios</h2>
+    <p>Set how much new money goes to funds and directs each year. Commitments already made keep calling capital whatever you pick. Anything not invested sits in fixed income and earns its return.</p></div></div>
+  <div class="kpis" id="scKpis"></div>
+  <div class="grid g2 sc-side">
+    <div class="card">
+      <h3>New money each year</h3>
+      <p class="sub">Type amounts or start from a preset. "Available" is cash on hand before that year's new money.</p>
+      <div class="pills" id="scPresets" style="margin-bottom:12px"></div>
+      <div class="tbl-wrap"><table id="scAlloc"></table></div>
+    </div>
+    <div class="card">
+      <h3>Cash over time</h3>
+      <p class="sub">Ending cash each year after calls and this plan's new money.</p>
+      <div class="chart-box"><canvas id="scChart"></canvas></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Assumptions for new money</h3>
+    <p class="sub">Only used for money added on this page. What's already owned keeps its own numbers.</p>
+    <div id="scParams"></div>
+  </div>
+</section>
+
+<section class="page" id="p-funds">
+  <div class="page-head"><div><div class="eyebrow">Takahashi-Alexander</div><h2>Funds</h2>
+    <p>One projection per fund: NAV grows, distributions follow the age curve (age / life) to the bow, calls follow the commitment window.</p></div></div>
+  <div class="kpis" id="fuKpis"></div>
+  <div class="card"><h3>Distributions and calls</h3><div class="chart-box sm"><canvas id="fuChart"></canvas></div></div>
+  <div class="card" style="margin-top:18px">
+    <div class="row"><div><h3>Every position</h3><p class="sub">Click a row for its facts and full projection.</p></div><div class="spacer"></div>
+      <div class="field search"><input id="fuSearch" placeholder="Search fund"></div></div>
+    <div class="tbl-wrap"><table id="fuTbl"></table></div>
+  </div>
+</section>
+
+<section class="page" id="p-directs">
+  <div class="page-head"><div><div class="eyebrow">One exit per company</div><h2>Directs</h2>
+    <p>Each round pays out once, in its exit year, as a multiple of deployed capital. Change an exit year or a multiple in the table and everything recalculates.</p></div></div>
+  <div class="kpis" id="diKpis"></div>
+  <div class="note" style="margin-bottom:18px"><label class="check" style="margin:0"><input type="checkbox" id="diAccr" checked> <b>Count accrued interest on the convertible notes</b></label></div>
+  <div class="card"><h3>Exit proceeds by year</h3><p class="sub">Bear, base and bull.</p><div class="chart-box sm"><canvas id="diChart"></canvas></div></div>
+  <div class="card" style="margin-top:18px">
+    <div class="row"><div><h3>Rounds</h3><p class="sub">Edits are saved and logged.</p></div><div class="spacer"></div>
+      <div class="field search"><input id="diSearch" placeholder="Search company"></div></div>
+    <div class="tbl-wrap"><table id="diTbl"></table></div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Catalytic</h3><p class="sub">Small mission-first checks, very conservative cases.</p><div class="tbl-wrap"><table id="diCatTbl"></table></div></div>
+    <div class="card"><h3>Accrued interest, note by note</h3><p class="sub">Simple interest from issue to exit, paid with the exit.</p><div class="tbl-wrap"><table id="diAccrTbl"></table></div></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Change log</h3><div id="diLog" class="small muted">No edits yet.</div></div>
+</section>
+
+<section class="page" id="p-fi">
+  <div class="page-head"><div><div class="eyebrow">Private credit, SOFR linked</div><h2>Fixed income</h2>
+    <p>Coupon is the higher of the floor and SOFR plus the spread, less expected loss (bear 250, base 125, bull 75 bps a year).</p></div></div>
+  <div class="kpis" id="fiKpis"></div>
+  <div class="grid g2">
+    <div class="card"><h3>Cash from fixed income</h3><div class="chart-box sm"><canvas id="fiPlan"></canvas></div></div>
+    <div class="card"><h3>SOFR path</h3><div class="chart-box sm"><canvas id="fiSofr"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Positions</h3><div class="tbl-wrap"><table id="fiTbl"></table></div></div>
+</section>
+
+<section class="page" id="p-update">
+  <div class="page-head"><div><div class="eyebrow">Step one</div><h2>Update</h2>
+    <p>Drop the latest CSV. The site matches each line to a fund or company and shows every number it wants to change before anything moves.</p></div>
+    <div class="row"><button class="btn ghost" id="resetBtn">Reset to baseline</button></div></div>
+  <label class="drop" id="drop" for="fileInput">
+    <input type="file" id="fileInput" accept=".csv" hidden>
+    <div><h3>Drop a CSV here, or click to browse</h3>
+      <p>Columns: name, field, value. Field is paid_in, distributed or nav for funds, exit_year or base for directs.</p>
+      <div class="types"><span class="chip">.csv</span></div></div>
+  </label>
+  <div class="row small muted" style="margin-top:10px"><span>No file handy?</span><button class="btn ghost small" id="tplBtn">Download a sample update</button></div>
+  <div class="card" style="margin-top:16px" id="reviewCard" hidden>
+    <h3>Proposed changes</h3><p class="sub">Tick what you want to take. Lines in amber didn't match exactly, check them first.</p>
+    <div class="tbl-wrap"><table id="reviewTbl"></table></div>
+    <div class="row" style="margin-top:12px"><div class="spacer"></div><button class="btn primary" id="applyBtn">Apply and recalculate</button></div>
+  </div>
+</section>
+
+<section class="page" id="p-doc">
+  <div class="page-head"><div><h2>Docs</h2><p>How every number on this site is built.</p></div></div>
+  <div class="card" id="docBody"></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

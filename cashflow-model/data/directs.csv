@@ -1,4 +1,4 @@
-company,round,year,invested,exit_year,base,upside,downside
+company,round,year,invested,exit_year,base,bull,bear
 Alder Health,Seed,2019,250000,2028,2.0,3.0,0.0
 Alder Health,Series A,2021,400000,2028,2.0,3.0,0.0
 Brightline Logistics,Series A,2020,500000,2027,1.5,2.0,1.0

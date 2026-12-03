@@ -4,5 +4,63 @@
   "starting_cash": 18000000,
   "cash_yield": 0.035,
   "harvest_age": 8,
-  "fx_to_usd": {"USD": 1.0, "BRL": 0.19, "EUR": 1.08, "MXN": 0.055}
+  "fx_to_usd": {
+    "USD": 1.0,
+    "BRL": 0.19,
+    "EUR": 1.08,
+    "MXN": 0.055
+  },
+  "sofr": 0.043,
+  "sofr_path": [
+    0.043,
+    0.039,
+    0.036,
+    0.035,
+    0.035,
+    0.035,
+    0.035,
+    0.035,
+    0.035,
+    0.035
+  ],
+  "loss_bps": {
+    "bear": 250,
+    "base": 125,
+    "bull": 75
+  },
+  "fi_return": 0.075,
+  "plan": {
+    "funds": [
+      0,
+      1000000,
+      1000000,
+      1000000,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "directs": [
+      500000,
+      500000,
+      500000,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "new_money": {
+    "fund_life": 12,
+    "fund_bow": 2.5,
+    "fund_growth": 0.1,
+    "fund_invest_period": 4,
+    "directs_multiple": 2.0,
+    "directs_hold": 6
+  }
 }
