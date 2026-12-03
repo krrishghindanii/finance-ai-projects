@@ -17,7 +17,7 @@ def load_funds(path, fx):
         for row in csv.DictReader(f):
             rate = fx[row["currency"]]
             fund = {"fund": row["fund"], "currency": row["currency"], "vintage": int(row["vintage"])}
-            # one FX table for everything. tried per-fund rates once, it got messy fast
+            # every non-USD fund converts at the same FX table so funds are comparable
             for k in ("commitment", "paid_in", "distributed", "nav"):
                 fund[k] = float(row[k]) * rate
             for k in ("life", "bow", "growth"):
@@ -33,11 +33,11 @@ def call_schedule(fund, years, harvest_age=8):
     calls = {y: 0.0 for y in years}
     if uncalled == 0 or age >= harvest_age:
         return calls
-    # calls run vintage+1 through vintage+invest_period.
-    # careful: vintage+invest_period-1 looks right but cuts a year off every fund
+    # calls run from vintage+1 through vintage+invest_period.
+    # ending at vintage+invest_period-1 would drop the last call year for every fund
     remaining = fund["invest_period"] - max(0, ANCHOR - fund["vintage"])
     if remaining <= 0:
-        # window's over but there's still uncalled money. assume it all comes next year
+        # call window has closed but capital is still uncalled, so assume it is called next year
         calls[years[0]] = uncalled
         return calls
     for y in years[:remaining]:

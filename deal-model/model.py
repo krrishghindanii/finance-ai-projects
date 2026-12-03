@@ -4,7 +4,7 @@ import json
 
 
 def irr(flows, lo=-0.99, hi=2.0):
-    # plain bisection, didn't want numpy just for this
+    # bisection search for the rate where NPV = 0
     for _ in range(200):
         mid = (lo + hi) / 2
         npv = sum(f / (1 + mid) ** i for i, f in enumerate(flows))
@@ -31,7 +31,7 @@ def lbo(a, entry=None, exit_=None):
         tax = max(0, (ebitda - da - interest) * a["tax_rate"])
         fcf = ebitda - tax - rev * a["capex_pct"] - (rev - prev) * a["nwc_pct_of_change"] - interest
         mand = min(sen_bal, senior * a["senior_amort"])
-        sweep = max(0, min(sen_bal - mand, fcf - mand))  # cash sweep, extra cash pays down senior
+        sweep = max(0, min(sen_bal - mand, fcf - mand))  # cash sweep: free cash left after mandatory amortization repays senior debt
         sen_bal -= mand + sweep
         cash += fcf - mand - sweep
         years.append(dict(revenue=rev, ebitda=ebitda, interest=interest, fcf=fcf, senior=sen_bal, sub=sub_bal, cash=cash))

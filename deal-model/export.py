@@ -11,7 +11,7 @@ import model
 
 B = Font(bold=True)
 HEAD = PatternFill("solid", fgColor="E8ECF1")
-INPUT = Font(color="1F4E99")  # blue font = input
+INPUT = Font(color="1F4E99")  # blue font marks hardcoded inputs
 M = '#,##0.0;(#,##0.0)'
 
 

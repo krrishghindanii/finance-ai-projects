@@ -55,9 +55,9 @@ function toast(t) {
   toast.t = setTimeout(() => el.classList.remove("on"), 2200);
 }
 
-// existing funds come precomputed from python (ta_model.py). if someone changes a NAV on the
-// Update page I just scale that fund's distributions by the change. not exact but fine for a what-if,
-// and I didn't want the TA model living in two languages
+// existing fund projections come precomputed from ta_model.py. if a NAV is changed on the
+// Update page, that fund's distributions are scaled by the NAV change. it's an approximation
+// for what-ifs, and it keeps the full TA model in one place (python)
 function fundFlows() {
   const calls = Object.fromEntries(YEARS.map(y => [y, 0]));
   const dists = { ...calls };
@@ -68,7 +68,7 @@ function fundFlows() {
   return { calls, dists };
 }
 
-// new commitments typed in on Scenarios. same TA formulas, just simpler
+// new commitments entered on the Scenarios page, projected with the same TA formulas
 function newFundFlows() {
   const p = state.params, calls = Object.fromEntries(YEARS.map(y => [y, 0])), dists = { ...calls };
   state.plan.funds.forEach((c, i) => {
@@ -100,7 +100,7 @@ function directFlows(s) {
   state.directs.forEach(r => {
     if (!r.exit_year || !(r.exit_year in out)) return;
     out[r.exit_year] += r.invested * r[s];
-    // interest gets paid once per company when it exits. if it's a zero you don't get the interest either
+    // accrued interest is paid once per company at exit, and not at all if the outcome is 0x
     if (state.accrued && r[s] > 0 && !seen.has(r.company)) {
       seen.add(r.company);
       out[r.exit_year] += accruedFor(r);
@@ -435,7 +435,7 @@ function parseCsv(text) {
 }
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 function closest(name, names) {
-  // cheap fuzzy match. good enough for typos like "Northfield Growth 3"
+  // fuzzy match so small differences like "Northfield Growth 3" vs "III" still find the fund
   const n = norm(name);
   let best = null, score = 0;
   names.forEach(x => {

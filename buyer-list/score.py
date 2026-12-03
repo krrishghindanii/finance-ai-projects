@@ -29,7 +29,7 @@ def score(b, t):
 
     if b["type"] == "Strategic":
         rev = num(b["revenue_m"])
-        # rough rule: a strategic can stretch to ~1/3 of its revenue
+        # assumption: a strategic can afford a deal up to about a third of its own revenue
         cap = rev / 3
         if cap >= ev_hi:
             pts += W["size"]; why.append(f"can afford it (${rev:,.0f}M revenue)")

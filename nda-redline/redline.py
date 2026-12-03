@@ -16,7 +16,7 @@ def load_playbook(client):
     pb = {}
     for name in ("_standard", client):
         text = open(f"playbooks/{name}.md").read()
-        head = text.split("## ")[0]  # the key: value lines are at the top
+        head = text.split("## ")[0]  # playbook settings are the key: value lines above the first ## section
         for line in head.splitlines():
             m = re.match(r"^([a-z_]+):\s*(.+)$", line)
             if m:

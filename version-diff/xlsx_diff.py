@@ -10,7 +10,7 @@ def is_formula(v):
 
 
 def row_sig(ws, r):
-    # label + how many cells are filled. crude but it finds inserted rows
+    # a row's label plus its count of filled cells, used to line up rows between versions
     vals = [c.value for c in ws[r]]
     return (str(vals[0]).strip().lower() if vals else "", sum(v is not None for v in vals))
 
@@ -24,7 +24,7 @@ def find_inserted_rows(a, b):
             i += 1
         else:
             inserted.append(j + 1)
-    # if things don't line up after, don't trust it
+    # only report insertions if every old row was matched afterwards
     return inserted if i == len(sa) else []
 
 
@@ -50,7 +50,7 @@ def diff(old_path, new_path):
             label = b.cell(r, 1).value
             changes.append({"kind": "row inserted", "sheet": name, "cell": f"row {r}", "new": label, "rank": 2})
 
-        # map each old row to where it ended up
+        # map each old row number to its row number in the new file
         kept = [r for r in range(1, b.max_row + 1) if r not in inserted]
 
         def new_row(r):
@@ -63,7 +63,7 @@ def diff(old_path, new_path):
                 if v1 == v2:
                     continue
                 if any_shift and is_formula(v1) and is_formula(v2) and re.sub(r"\d+", "#", v1) == re.sub(r"\d+", "#", v2):
-                    continue  # same formula, refs just moved down. not a real change
+                    continue  # same formula with shifted row numbers, caused by an inserted row, not a real edit
                 ref = f"{c.column_letter}{r2}"
                 label = b.cell(r2, 1).value or a.cell(c.row, 1).value
                 ch = {"sheet": name, "cell": ref, "label": label, "old": v1, "new": v2}

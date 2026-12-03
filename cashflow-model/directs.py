@@ -19,7 +19,7 @@ def by_company(rows):
         c["rounds"] += 1
         c["exit_year"] = int(r["exit_year"]) if r["exit_year"] else None
         for s in SCENARIOS:
-            c[s] = float(r[s])  # rounds should all have the same multiple anyway
+            c[s] = float(r[s])  # all rounds of a company share one multiple, so the last row's value is used
     return dict(cos)
 
 

@@ -46,7 +46,7 @@ def diff(old_path, new_path):
 
     shared_old = [s["title"] for s in old if s["title"] in new_titles]
     shared_new = [t for t in new_titles if t in by_title]
-    # longest run that stayed in order = didn't move. everything else did
+    # slides in the longest common sequence kept their order; the rest were moved
     sm = difflib.SequenceMatcher(None, shared_old, shared_new, autojunk=False)
     stayed = {shared_old[b.a + k] for b in sm.get_matching_blocks() for k in range(b.size)}
     for s in new:

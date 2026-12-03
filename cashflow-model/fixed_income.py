@@ -17,7 +17,7 @@ def cashflows(notes, years, sofr_path, loss_bps):
                 break
             rate = max(float(n["floor"]), sofr_path[i] + int(n["spread_bps"]) / 10000)
             out[y]["coupon"] += p * rate
-            out[y]["loss"] += p * loss_bps / 10000  # loss hits every year it's out, not just at the end
+            out[y]["loss"] += p * loss_bps / 10000  # expected loss is charged each year the note is outstanding
             if y == mat:
                 out[y]["principal"] += p
     return out

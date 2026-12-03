@@ -31,7 +31,7 @@ def parse(line):
         m = rx.match(line.strip())
         if m:
             g = [x for x in m.groups() if x is not None]
-            # regex catches quoted values twice, drop the dupes
+            # each quoted value matches twice (with and without quotes), so drop the repeat
             out = []
             for x in g:
                 x = x.strip('"')
@@ -106,7 +106,7 @@ def apply(prs, op, args):
         s = find(prs, args[0])
         box = next(sh for sh in s.shapes if sh.has_text_frame and sh != s.shapes.title)
         last = box.text_frame.paragraphs[-1]
-        new = copy.deepcopy(last._p)  # copying keeps the same font/size as the other bullets
+        new = copy.deepcopy(last._p)  # copy the last bullet so the new one keeps the same formatting
         last._p.addnext(new)
         para = box.text_frame.paragraphs[-1]
         for r in para.runs[1:]:
